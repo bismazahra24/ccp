@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="TC" class="toast-wrap"></div>
+
+  <!-- HOME PAGE -->
+  <div id="ph" class="page active">
+    <nav class="hnav">
+      <div class="hlogo">SRMS</div>
+      <div class="hnav-links">
+        <a onclick="goto('pl')">Admin Login</a>
+        <a onclick="goto('psl')">Student Login</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hbadge">
+        <span></span> Student Result Management System
+      </div>
+      <h1>Manage Results <span class="gr">Efficiently</span> & Transparently</h1>
+      <p>Complete academic management solution for departments, programs, students, and results.</p>
+      <div class="hbtns">
+        <button class="btn-primary" onclick="goto('pl')">Admin Portal</button>
+        <button class="btn-secondary" onclick="goto('psl')">Student Portal</button>
+      </div>
+    </div>
+
+    <div class="hcards">
+      <div class="hcard">
+        <div class="ci">📊</div>
+        <h3>Dashboard</h3>
+        <p>Complete overview of your academic institution with real-time statistics.</p>
+      </div>
+      <div class="hcard">
+        <div class="ci">👥</div>
+        <h3>Student Management</h3>
+        <p>Add, edit, and manage student records with detailed information.</p>
+      </div>
+      <div class="hcard">
+        <div class="ci">📚</div>
+        <h3>Subject Management</h3>
+        <p>Organize subjects, assign credits, and manage course structures.</p>
+      </div>
+      <div class="hcard">
+        <div class="ci">🎯</div>
+        <h3>Result Processing</h3>
+        <p>Automatic grade calculation and result generation with CGPA.</p>
+      </div>
+    </div>
+
+    <div class="psec">
+      <h2>Access Portals</h2>
+      <p>Choose your portal to continue</p>
+      <div class="pcards">
+        <div class="pcard" onclick="goto('pl')">
+          <div class="ico">👨‍💼</div>
+          <h3>Admin Portal</h3>
+          <p>Full access to manage all academic operations</p>
+          <button class="pbtn">Login as Admin →</button>
+        </div>
+        <div class="pcard" onclick="goto('psl')">
+          <div class="ico">👨‍🎓</div>
+          <h3>Student Portal</h3>
+          <p>View your results and academic progress</p>
+          <button class="pbtn">Login as Student →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN PAGE -->
+  <div id="pl" class="page">
+    <div class="lpage">
+      <div class="lbox">
+        <button class="back-btn" onclick="goto('ph')">← Back to Home</button>
+        <div class="l-icon">👨‍💼</div>
+        <h2>Admin Login</h2>
+        <p class="sub">Access the management dashboard</p>
+        
+        <div class="fg">
+          <label>Username</label>
+          <input type="text" id="au" placeholder="bisma" value="bisma">
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <input type="password" id="ap" placeholder="••••••••" value="admin123">
+        </div>
+        
+        <button class="btn-full" onclick="adminLogin()">Login to Dashboard</button>
+        <div class="demo-hint">Demo: Username: bisma • Password: admin123</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT LOGIN PAGE -->
+  <div id="psl" class="page">
+    <div class="lpage">
+      <div class="lbox">
+        <button class="back-btn" onclick="goto('ph')">← Back to Home</button>
+        <div class="l-icon">👨‍🎓</div>
+        <h2>Student Login</h2>
+        <p class="sub">View your academic results</p>
+        
+        <div class="fg">
+          <label>Roll Number</label>
+          <input type="text" id="sr" placeholder="CS-2022-001" value="CS-2022-001">
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <input type="password" id="sp" placeholder="••••••••" value="student123">
+        </div>
+        
+        <button class="btn-full" onclick="studentLogin()">View Results</button>
+        <div class="demo-hint">Demo: Roll: CS-2022-001 • Password: student123</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="page-admin" class="page">
+    <div class="dlayout">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="slogo">
+          <div class="slogo-ico">A</div>
+          <div>
+            <div class="slogo-txt">SRMS Admin</div>
+            <div class="slogo-sub">Management Dashboard</div>
+          </div>
+        </div>
+
+        <div class="snav">
+          <div class="nsec">
+            <div class="nslbl">MAIN</div>
+            <div class="ni active" onclick="loadSection('overview')">
+              <span class="ni-ico">📊</span>
+              <span>Dashboard</span>
+            </div>
+          </div>
+
+          <div class="nsec">
+            <div class="nslbl">ACADEMIC</div>
+            <div class="ni" onclick="loadSection('depts')">
+              <span class="ni-ico">🏛️</span>
+              <span>Departments</span>
+            </div>
+            <div class="ni" onclick="loadSection('progs')">
+              <span class="ni-ico">🎓</span>
+              <span>Programs</span>
+            </div>
+            <div class="ni" onclick="loadSection('sessions')">
+              <span class="ni-ico">📅</span>
+              <span>Sessions</span>
+            </div>
+            <div class="ni" onclick="loadSection('subjects')">
+              <span class="ni-ico">📚</span>
+              <span>Subjects</span>
+            </div>
+          </div>
+
+          <div class="nsec">
+            <div class="nslbl">STUDENTS</div>
+            <div class="ni" onclick="loadSection('students')">
+              <span class="ni-ico">👥</span>
+              <span>Students</span>
+            </div>
+            <div class="ni" onclick="loadSection('marks')">
+              <span class="ni-ico">✏️</span>
+              <span>Enter Marks</span>
+            </div>
+            <div class="ni" onclick="loadSection('results')">
+              <span class="ni-ico">📋</span>
+              <span>Results</span>
+            </div>
+          </div>
+
+          <div class="nsec">
+            <div class="nslbl">SYSTEM</div>
+            <div class="ni" onclick="loadSection('admins')">
+              <span class="ni-ico">👨‍💼</span>
+              <span>Admins</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sfooter">
+          <div class="suser" onclick="logout()">
+            <div class="ava">B</div>
+            <div>
+              <div class="uname">Bisma Admin</div>
+              <div class="urole">Super Admin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="mcont">
+        <div class="tbar">
+          <div class="tbar-l">
+            <h1 id="pgTitle">Dashboard</h1>
+            <p id="pgSub">Welcome back, Bisma</p>
+          </div>
+          <div class="tbar-r">
+            <button class="btn-add" id="addBtn" onclick="trigAdd()" style="display:none;">+ Add</button>
+            <button class="btn-home" onclick="goto('ph')">🏠 Home</button>
+          </div>
+        </div>
+
+        <div class="pbody" id="AC">
+          <!-- Dynamic content will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT DASHBOARD -->
+  <div id="page-student" class="page">
+    <div class="stbar">
+      <div class="logo2">SRMS Student Portal</div>
+      <div class="stabs">
+        <button class="stab active" onclick="stuTab('results')">My Results</button>
+        <button class="stab" onclick="stuTab('subjects')">Subjects</button>
+        <button class="stab" onclick="stuTab('profile')">Profile</button>
+      </div>
+      <button class="btn-home" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="pbody" id="SC">
+      <!-- Student content will be loaded here -->
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <h3 class="modal-title" id="modal-title">Modal Title</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-acts">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" id="modal-save" onclick="saveModal()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
